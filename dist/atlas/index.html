@@ -55,15 +55,21 @@ html:fullscreen{background:#fff9e9;overflow:auto}
  var(--scene)}
 }
 @media (prefers-contrast:more){#game.scenic{background-image:none}}
+
+.brand{display:flex;align-items:center;gap:10px}.brand img{border-radius:26%;box-shadow:0 2px 6px #10294022}
+#board g.fog.hint path{stroke:#532645;stroke-width:2;fill:#ffb7ce}
+#board g.fog.hint.answer path{stroke:#132b46;stroke-width:2.6;stroke-dasharray:6 3;fill:#ffce46}
+#board g.fog.hint.blank path{fill:#fffefa}
+#board g.fog.hint.answer text{fill:#102940;font:bold 29px system-ui}
 </style></head>
-<main id="home"><header><div class="brand"><i>✦</i> Lyra</div><div class="row"><button class="sound" onclick="openSound()" title="Soundeffekte und Lautstärke">♫ Ton</button><button id="resume" class="primary" onclick="start(...db.last)">Weiterspielen →</button><button onclick="rules()">Spielregeln</button></div></header>
+<main id="home"><header><div class="brand"><img width="48" height="48" alt="" src="/lyra-192.png?v=2"> Lyra</div><div class="row"><button class="sound" onclick="openSound()" title="Soundeffekte und Lautstärke">♫ Ton</button><button id="resume" class="primary" onclick="start(...db.last)">Weiterspielen →</button><button onclick="rules()">Spielregeln</button></div></header>
 <h1>Wähle dein Rätsel</h1><div id="atlas"><label for="chapter">Kapitel</label> <select id="chapter" onchange="chapter=+this.value;home()"></select> <span id="total"></span></div><div id="levels"></div>
 <div class="row gen"><div><h2>Freies Spiel</h2><small>Ohne Code entsteht ein Zufallsrätsel.</small></div><select id="diff" aria-label="Schwierigkeit"><option>Schwer</option><option selected>Extrem</option><option>Abgrund</option></select><input id="seed" placeholder="Levelcode" aria-label="Levelcode" maxlength=36><button class="primary" id="new" onclick="generate()">Rätsel erstellen →</button></div><div class="row" style="padding:18px 0;flex-wrap:wrap"><small id="lyra-offline-ready" role="status">Offline-Speicher wird vorbereitet …</small><button class="full primary" onclick="toggleFull()">⛶ Vollbild</button><button id="installApp">Installationshilfe</button></div></main>
 <dialog id="installHelp"><h2>Lyra auf dem Handy</h2><p>Öffne diese Seite direkt in Chrome. Tippe auf ⋮ und dann auf „Installieren und Verknüpfung erstellen“ oder „Zum Startbildschirm hinzufügen“. Wähle „Installieren“, wenn angeboten. Eine Verknüpfung öffnet einen normalen Tab. Tippe dann in Lyra auf ⛶ für Vollbild.</p><p>Warte auf „Offline bereit“, bevor du die Verbindung trennst. Spielstände bleiben lokal auf diesem Gerät.</p><button class="primary" onclick="this.closest('dialog').close()">Verstanden</button></dialog>
 <section id="game" hidden><header><button onclick="home()">← Übersicht</button><div id="center"><h2 id="title"></h2><span id="phase"></span></div><div class="row"><div id="stats"></div><button class="full" aria-label="Vollbild umschalten" onclick="toggleFull()">⛶</button><button class="sound" onclick="openSound()" title="Soundeffekte und Lautstärke">♫ Ton</button><button onclick="rules()" aria-label="Spielregeln">?</button></div></header>
 <div id="sky"><svg id="board" xmlns="http://www.w3.org/2000/svg"></svg><div id="win" hidden><h2>Alle Sterne gefunden!</h2><p id="result"></p><button class="primary" id="next" onclick="advance()">Weiter →</button></div></div>
 <footer><div id="msg" role=status></div><div id="zoom"><button aria-label="Verkleinern" onclick="zoom(.75)">−</button><button onclick="fit()" id="fit" aria-label="Ganzes Brett anzeigen">100 %</button><button aria-label="Vergrößern" onclick="zoom(1.4)">+</button></div><button id="s" onclick="mode(1)">✦ Stern</button><button id="e" onclick="mode(0)">× Leer</button><button onclick="tip()">Hinweis</button><button onclick="restart()">Neustart</button></footer></section>
-<dialog id="help"><h2>So spielst du Lyra</h2><p>Markiere jedes türkise Feld als Stern oder leer. Tippe für das ausgewählte Symbol oder halte das Feld für das andere gedrückt. Linksklick setzt das gewählte Symbol, Rechtsklick das andere. Derselbe Zug löscht die Markierung.</p><p>Eine Zahl zählt die Sterne auf ihren direkten Nachbarfeldern. Tippe eine Zahl an, um ihre Nachbarn hervorzuheben. Erneutes Tippen hebt die Auswahl auf.</p><div id="legend"></div><p>Ohne Bogen zählt nur die Anzahl. Lücken unterbrechen eine Kette. Ziehe zwei Finger auseinander, um zu zoomen, und verschiebe das Brett mit einem Finger. Die Prozenttaste zeigt wieder das ganze Brett.</p><p>Felder mit <b>?</b> sind leer. Ihre Zahlen erscheinen automatisch, sobald du das Etappenziel erreicht hast und alle Markierungen stimmen. Eine feine Innenkontur kennzeichnet die zuletzt aufgedeckten Zahlen bis zur nächsten Etappe. Die Sternzahl oben gilt für das ganze Brett.</p><p>Ein Hinweis markiert ein sicheres Feld. Ein zweiter Klick verrät das Symbol.</p><button class="primary" onclick="$('help').close()">Verstanden</button></dialog>
+<dialog id="help"><h2>So spielst du Lyra</h2><p>Markiere jedes türkise Feld als Stern oder leer. Tippe für das ausgewählte Symbol oder halte das Feld für das andere gedrückt. Linksklick setzt das gewählte Symbol, Rechtsklick das andere. Derselbe Zug löscht die Markierung.</p><p>Eine Zahl zählt die Sterne auf ihren direkten Nachbarfeldern. Tippe eine Zahl an, um ihre Nachbarn hervorzuheben. Erneutes Tippen hebt die Auswahl auf.</p><div id="legend"></div><p>Ohne Bogen zählt nur die Anzahl. Lücken unterbrechen eine Kette. Ziehe zwei Finger auseinander, um zu zoomen, und verschiebe das Brett mit einem Finger. Die Prozenttaste zeigt wieder das ganze Brett.</p><p>Felder mit <b>?</b> sind leer. Ihre Zahlen erscheinen automatisch, sobald du das Etappenziel erreicht hast und alle Markierungen stimmen. Eine feine Innenkontur kennzeichnet die zuletzt aufgedeckten Zahlen bis zur nächsten Etappe. Die Sternzahl oben gilt für das ganze Brett.</p><p>Ein Hinweis markiert ein sicheres Feld. Beim zweiten Tippen erscheint die Lösung im gestrichelten Feld. Setze das Symbol selbst, um den Zug zu übernehmen.</p><button class="primary" onclick="$('help').close()">Verstanden</button></dialog>
 <dialog id="audioBox"><h2>Soundeffekte</h2><label for="vol">Lautstärke <output id="percent"></output></label><input id="vol" type="range" min="0" max="100" oninput="volume(+this.value)" onchange="tone('star')"><div class="row"><button id="mute" onclick="toggleSound()">Stumm</button><button class="primary" onclick="$('audioBox').close()">Fertig</button></div></dialog>
 <script>
 let ctx,bus,level=40,lastLevel=40
@@ -277,7 +283,7 @@ function draw(){pin=-1;
  $('win').hidden=!solved;$('result').textContent=tips+' Hinweise verwendet'
  $('next').textContent=k===56?'Zur Übersicht':k===6?'Neues Rätsel':'Nächstes Level →'
 }
-function light(i,on){if(g.S[i]===0)for(let j of g.B[i].n)if(j>=0)$('board').children[j].classList.toggle('lit',on)}
+function light(i,on){if(!board.querySelector('.answer')&&g.S[i]===0)for(let j of g.B[i].n)if(j>=0)$('board').children[j].classList.toggle('lit',on)}
 function play(i,v){
  if(g.S[i]===0||!$('win').hidden)return
  const prev=phase;state[i]=state[i]===v?-1:v;hint=null;$('msg').textContent='';draw()
@@ -286,9 +292,19 @@ function play(i,v){
 function tip(){
  if(state.some((v,i)=>v>=0&&v!==g.A[i])){$("msg").textContent="Mindestens eine Markierung ist falsch.";return}
  if(!state.includes(-1))return
- if(hint){$('msg').textContent=hint[1]?'Hier gehört ein Stern hin.':'Dieses Feld ist leer.';return}
+ if(hint){
+  const [i,v]=hint, target=board.children[i]
+  pin=-1
+  for(const field of board.children)field.classList.remove('lit','pinned')
+  target.classList.add('hint','answer')
+  target.classList.toggle('blank',!v)
+  target.lastChild.textContent=v?'✦':'×'
+  $('msg').textContent=v?'✦ Stern im gestrichelten Feld setzen.':'× Gestricheltes Feld als leer markieren.'
+  cx=g.B[i].x;cy=g.B[i].y;paint()
+  return
+ }
  hint=g.next(state);if(!hint){$('msg').textContent='Schalte die nächste Etappe frei.';return}
- tips++;save();let [i,v,j]=hint,el=$('board').children[i];el.classList.add('hint');light(j,true)
+ pin=-1;for(const f of board.children)f.classList.remove('lit','pinned');tips++;save();let [i,v,j]=hint,el=$('board').children[i];el.classList.add('hint');light(j,true)
  $('msg').textContent=(j===-2?'Die Gegenannahme führt zum Widerspruch.':j===-1?'Prüfe die Restzahl.':'Prüfe die markierte Nachbarschaft.')+' Erneut klicken für die Lösung.'
  cx=g.B[i].x;cy=g.B[i].y;paint()
 }

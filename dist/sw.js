@@ -1,4 +1,4 @@
-const version='lyra-offline-6-1-v6'
+const version='lyra-offline-6-1-v7'
 const root=new URL('./',self.location.href).href
 const files=[...Array.from({length:56},(_,i)=>'art/'+(i+1)+'.webp'),'index.html','lyra.webmanifest','manifest.webmanifest','lyra-180.png','lyra-192.png','lyra-512.png']
 self.addEventListener('install',event=>event.waitUntil((async()=>{
