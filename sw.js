@@ -1,19 +1,19 @@
-const version='lyra-offline-6-1-v7'
+const version='lyra-pages-offline-6-1-v7'
 const root=new URL('./',self.location.href).href
 const files=[...Array.from({length:56},(_,i)=>'art/'+(i+1)+'.webp'),'index.html','lyra.webmanifest','manifest.webmanifest','lyra-180.png','lyra-192.png','lyra-512.png']
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(version)
- await Promise.all(files.map(async file=>{
+ for(let i=0;i<files.length;i+=6)await Promise.all(files.slice(i,i+6).map(async file=>{
   const url=new URL(file,root).href
   const res=await fetch(file==='index.html'?root:url,{cache:'reload',credentials:'same-origin'})
   if(!res.ok||res.redirected)throw Error(file)
-  if(file==='index.html'&&!(await res.clone().text()).includes('lyra-offline-ready'))throw Error('wrong page')
+  if(file==='index.html'&&!(await res.clone().text()).includes('lyra-pages-offline-ready'))throw Error('wrong page')
   await cache.put(url,res)
  }))
  await self.skipWaiting()
 })()))
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
- for(const key of await caches.keys())if(key.startsWith('lyra-offline-')&&key!==version)await caches.delete(key)
+ for(const key of await caches.keys())if(key.startsWith('lyra-pages-offline-')&&key!==version)await caches.delete(key)
  await self.clients.claim()
 })()))
 self.addEventListener('fetch',event=>{
