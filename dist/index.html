@@ -1,0 +1,385 @@
+<!doctype html><html lang="de"><head><base href="/"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10344a"><link rel="manifest" crossorigin="use-credentials" href="/lyra.webmanifest"><link rel="apple-touch-icon" href="./lyra-180.png"><link rel="icon" href="./lyra-192.png"><title>Lyra VI.1 · Im Sternengarten</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;color:#253f46;background:radial-gradient(ellipse at 0 0,#ffead3,transparent 48%),radial-gradient(ellipse at 100% 100%,#d1eee5,transparent 49%),#fffbf2;min-height:100dvh;font:16px "Segoe UI",sans-serif}button,input,select{font:inherit;color:inherit;border:0;border-radius:22px;padding:11px 18px;background:#fffdf9;box-shadow:0 3px 12px #5043310d}button,select{cursor:pointer}button{font-weight:600;transition:.18s}button:hover{transform:translateY(-2px);box-shadow:0 5px 16px #3647381f}button:active{transform:scale(.97)}.row,header,footer{display:flex;align-items:center;gap:12px;justify-content:space-between}h1,h2,.brand{font-family:Georgia,serif;margin:0;font-weight:normal;letter-spacing:-.04em}.brand{font-size:35px;font-style:italic;font-weight:bold}.brand i{color:#eb845e}header{padding:18px 0}#home{width:min(1060px,92%);margin:auto;padding-bottom:24px}h1{font-size:clamp(34px,4.6vw,58px);margin:2vh 0 22px}#levels{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{padding:0;overflow:hidden;text-align:left;border-radius:24px;position:relative}.card svg{width:100%;display:block;height:clamp(94px,15vh,168px)}.card span{display:flex;align-items:center;justify-content:space-between;padding:15px 20px;font:22px Georgia}.card b{position:absolute;top:12px;left:14px;background:#fffdf4be;padding:5px 10px;border-radius:18px;font-size:13px}.card em{font:18px system-ui;color:#227568}.gen{margin-top:22px;background:#d8ece1;padding:22px;border-radius:25px;flex-wrap:wrap}.gen div{flex:1;min-width:190px}.gen input{width:185px}.gen small{display:block;margin-top:5px}.active,.primary{background:#236960;color:white}#game{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;text-align:center;padding:0 3%}#game header{position:relative;padding:12px 0}#game h2{font-size:28px}#center{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}#phase{font-size:14px;color:#496568}#stats{font-weight:600}#stats b{font-size:23px;color:#ad562d}#sky{min-height:0;position:relative}#board{height:100%;width:100%;display:block;touch-action:manipulation;user-select:none}#board path{fill:#fffefa;transition:fill .19s;filter:drop-shadow(0 1.6px .25px #dbcfc0)}#board .fog path{fill:#81cec0;filter:drop-shadow(0 2px .2px #56a99f)}#board .star path{fill:#ffc779;filter:drop-shadow(0 2px .2px #e59b51)}#board .empty path{fill:#e2eee8}#board .mist path{fill:#e1e2ee}#board text{text-anchor:middle;fill:#264754;font:bold 17px "Segoe UI",sans-serif;pointer-events:none}#board .star text{fill:#864322;font-size:26px}#board .empty text,#board .mist text{fill:#75838e}#board .fog,#board .star,#board .empty{cursor:pointer}
+#board .lit path{fill:#ffd4bd}#board .lit.fog path{fill:#42b3bc}#board .lit.star path{fill:#ff9e62}#board .lit.empty path{fill:#a8d7dc}#board .lit.mist path{fill:#d7bdea}#board g:hover path{fill:#ffb6a2}#board .hint path{fill:#f999ac}#board .fresh path{animation:bloom 2s ease-out}@keyframes bloom{0%,30%{fill:#ffb081;transform:scale(.84)}55%{transform:scale(1.04)}100%{fill:#fffefa}}
+footer{justify-content:center;flex-wrap:wrap;gap:7px;padding:4px 0 12px}#msg{width:100%;font-size:14px;min-height:20px}dialog,#win{border:0;border-radius:26px;color:inherit;background:#fffdf7;max-width:min(92%,460px);padding:30px;line-height:1.55;box-shadow:0 15px 90px #28403940}dialog::backdrop{background:#21383854}#win{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:400px}
+@media(max-width:800px){#levels{grid-template-columns:repeat(2,1fr);gap:10px}.card span{padding:12px;font-size:16px}button,input,select{padding:10px;font-size:14px}.gen>*{flex:1}.gen{padding:14px}.gen div{min-width:100%}.gen input{min-width:105px}#center{position:static;transform:none;order:3;width:100%}#game header{flex-wrap:wrap;gap:5px}#game h2{font-size:21px}#game{padding:0 1%}.row{gap:6px}#board{min-width:490px}#sky{overflow:auto}#win{position:fixed}footer{gap:4px}.card em{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+body{color:#122c42;background:radial-gradient(ellipse at 0 0,#ffdfa5,transparent 39%),radial-gradient(ellipse at 100% 100%,#9fdbcd,transparent 43%),#fff9e9}
+.card svg{filter:saturate(1.65) contrast(1.13)}.gen{background:#08716e;color:white}.gen input,.gen select,.gen option{color:#132d43}.primary,.active{background:#123953}.gen .primary{background:#ffbf36;color:#162e42}
+#board path{fill:#fff;filter:drop-shadow(0 1.6px .4px #a99c83)}
+#board .fog path{fill:#008985;filter:drop-shadow(0 2px .2px #00505c)}
+#board .star path{fill:#ffb516;filter:drop-shadow(0 2px .2px #b46405)}
+#board .star text{fill:#542800}#board .empty path{fill:#c5d5d8}#board .empty text{fill:#354d5c}
+#board .mist path{fill:#59528c;filter:drop-shadow(0 2px .2px #383160)}#board .mist text{fill:white}
+#board .clear text{fill:#102940;font-weight:800}#board .lit.fog path{fill:#16cfbb}#board .lit.star path{fill:#ff8132}#board .lit.mist path{fill:#9952b6}#board .lit.empty path{fill:#8fc2eb}#board .lit.clear path{fill:#ffd98b}
+#board g:hover path{fill:#ff9465}#board .mist:hover text{fill:#26223d}#board .hint path{fill:#ff5792}#board g.fog:hover path{fill:#1ac6ae}
+.sound{padding:9px 14px;background:#123953;color:white;white-space:nowrap}#audioBox input{accent-color:#00736c;width:100%;padding:0;box-shadow:none;margin:20px 0}#audioBox{width:355px}#audioBox label{display:flex;justify-content:space-between;margin-top:16px}
+@media(max-width:600px){#home header{flex-wrap:wrap;gap:8px}#home header .row{flex-wrap:wrap}.sound{padding:9px}#game header .row{gap:4px}#stats{font-size:13px}}
+#board{min-width:0;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none}#sky{overflow:hidden}#game{grid-template-columns:minmax(0,1fr);padding:max(0px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(8px,env(safe-area-inset-left))}
+#board text{font-size:20px}.arc{stroke-width:3.8;stroke-linecap:round;fill:none;pointer-events:none}.arc.a{stroke:#006a61}.arc.b{stroke:#a22d52}#board .pinned path{fill:#ffac66}#zoom{display:flex;gap:4px;justify-content:center}button{touch-action:manipulation;min-height:44px}#zoom button{padding:6px;min-width:44px}#zoom button:first-child,#zoom button:last-child{font-size:21px}#help svg{vertical-align:middle}#help{max-height:88dvh;overflow:auto}
+@media(max-width:850px),(pointer:coarse){
+#game header{padding:4px 0;flex-wrap:wrap;gap:4px}#center{position:static;transform:none;width:100%;order:3}#game h2{font-size:20px}#phase{font-size:13px}#game button{padding:8px;font-size:14px}#game header button{min-width:44px}#game footer{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:4px 0 8px}#msg,#zoom{grid-column:1/-1}#msg{font-size:13px;min-height:32px}#game footer>button{padding:6px 1px}#s,#e{font-size:16px!important}#board .clear text{font-size:21px}.gen input,.gen select{font-size:16px;min-width:0;width:100%}.gen{display:grid;grid-template-columns:1fr 1fr}.gen div,#new{grid-column:1/-1}.card span{font-size:clamp(13px,4vw,16px);padding:11px 6px}#home{padding-top:env(safe-area-inset-top);padding-bottom:calc(20px + env(safe-area-inset-bottom))}#win{position:fixed}#game header .row{gap:3px}}
+@media(orientation:landscape) and (max-height:540px){#game{grid-template-columns:1fr 150px;grid-template-rows:auto minmax(0,1fr)}#game header{grid-column:1/-1}#center{position:absolute;width:auto;left:50%;transform:translateX(-50%)}#game h2{font-size:16px}#phase{font-size:11px}#game footer{grid-template-columns:1fr 1fr;align-content:center;overflow:auto}#game footer button{font-size:13px!important}#msg{min-height:44px}#game #zoom button{min-width:40px;padding:4px}}
+#board .rim{fill:none;stroke:#173e50;stroke-opacity:.43;stroke-width:1.75;stroke-linejoin:round;pointer-events:none;visibility:hidden}
+#board .recent .rim{visibility:visible}
+#game header .row{flex-wrap:wrap;justify-content:center}
+@media(max-width:480px){#game header button{padding:7px;min-width:40px}#game header button:first-child{font-size:13px}#game header .row{gap:3px}#game #stats{font-size:0}#game #stats b{font-size:18px}}
+html:fullscreen{background:#fff9e9;overflow:auto}
+#atlas{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:18px}#chapter{font-size:16px;max-width:100%;font-weight:600}#total{margin-left:auto;font-size:14px}.card span{overflow-wrap:anywhere}#levels{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:800px){#levels{grid-template-columns:repeat(2,minmax(0,1fr))}} 
+.card .art{position:relative;overflow:hidden;aspect-ratio:1.9;background:#123953}
+.card .art img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .4s ease}
+.card b{background:#0b2238dd;color:#fff;box-shadow:0 1px 5px #0d142429;letter-spacing:.04em}
+.card:focus-visible{outline:3px solid #08716e;outline-offset:3px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.card:hover img{transform:scale(1.045)}}
+@media(max-width:800px){.card .art{aspect-ratio:1.65}.card b{font-size:11px;top:7px;left:8px;padding:4px 8px}.card{border-radius:17px}.card span{padding:12px 9px}}
+
+#game.scenic{
+ background-color:#fff9ed;
+ background-image:
+ linear-gradient(to bottom,rgba(255,251,242,.91),rgba(255,251,242,.69) 8%,transparent 23%,transparent 74%,rgba(255,251,242,.75) 92%,#fffaf0),
+ radial-gradient(ellipse 52% 64% at 50% 49%,rgba(255,251,242,.81) 0%,rgba(255,251,242,.67) 48%,rgba(255,251,242,.36) 90%,rgba(255,251,242,.29)),
+ var(--scene);
+ background-position:center;
+ background-repeat:no-repeat;
+ background-size:cover;
+}
+#game.scenic #phase{color:#314957}
+#game.scenic #stats b{color:#823c18}
+#game.scenic :is(#title,#msg,#phase,#stats){text-shadow:0 0 5px #fffaf0,0 1px 3px #fffaf0}
+@media (orientation:portrait){
+ #game.scenic{background-image:
+ linear-gradient(to bottom,#fffaf0,rgba(255,250,240,.69) 13%,transparent 31%,transparent 70%,rgba(255,250,240,.71) 85%,#fffaf0),
+ radial-gradient(ellipse 75% 42% at center,rgba(255,250,240,.81),rgba(255,250,240,.62) 64%,rgba(255,250,240,.34)),
+ var(--scene)}
+}
+@media (prefers-contrast:more){#game.scenic{background-image:none}}
+</style></head>
+<main id="home"><header><div class="brand"><i>✦</i> Lyra</div><div class="row"><button class="sound" onclick="openSound()" title="Soundeffekte und Lautstärke">♫ Ton</button><button id="resume" class="primary" onclick="start(...db.last)">Weiterspielen →</button><button onclick="rules()">Spielregeln</button></div></header>
+<h1>Wähle dein Rätsel</h1><div id="atlas"><label for="chapter">Kapitel</label> <select id="chapter" onchange="chapter=+this.value;home()"></select> <span id="total"></span></div><div id="levels"></div>
+<div class="row gen"><div><h2>Freies Spiel</h2><small>Ohne Code entsteht ein Zufallsrätsel.</small></div><select id="diff" aria-label="Schwierigkeit"><option>Schwer</option><option selected>Extrem</option><option>Abgrund</option></select><input id="seed" placeholder="Levelcode" aria-label="Levelcode" maxlength=36><button class="primary" id="new" onclick="generate()">Rätsel erstellen →</button></div><div class="row" style="padding:18px 0;flex-wrap:wrap"><small id="lyra-offline-ready" role="status">Offline-Speicher wird vorbereitet …</small><button class="full primary" onclick="toggleFull()">⛶ Vollbild</button><button id="installApp">Installationshilfe</button></div></main>
+<dialog id="installHelp"><h2>Lyra auf dem Handy</h2><p>Öffne diese Seite direkt in Chrome. Tippe auf ⋮ und dann auf „Installieren und Verknüpfung erstellen“ oder „Zum Startbildschirm hinzufügen“. Wähle „Installieren“, wenn angeboten. Eine Verknüpfung öffnet einen normalen Tab. Tippe dann in Lyra auf ⛶ für Vollbild.</p><p>Warte auf „Offline bereit“, bevor du die Verbindung trennst. Spielstände bleiben lokal auf diesem Gerät.</p><button class="primary" onclick="this.closest('dialog').close()">Verstanden</button></dialog>
+<section id="game" hidden><header><button onclick="home()">← Übersicht</button><div id="center"><h2 id="title"></h2><span id="phase"></span></div><div class="row"><div id="stats"></div><button class="full" aria-label="Vollbild umschalten" onclick="toggleFull()">⛶</button><button class="sound" onclick="openSound()" title="Soundeffekte und Lautstärke">♫ Ton</button><button onclick="rules()" aria-label="Spielregeln">?</button></div></header>
+<div id="sky"><svg id="board" xmlns="http://www.w3.org/2000/svg"></svg><div id="win" hidden><h2>Alle Sterne gefunden!</h2><p id="result"></p><button class="primary" id="next" onclick="advance()">Weiter →</button></div></div>
+<footer><div id="msg" role=status></div><div id="zoom"><button aria-label="Verkleinern" onclick="zoom(.75)">−</button><button onclick="fit()" id="fit" aria-label="Ganzes Brett anzeigen">100 %</button><button aria-label="Vergrößern" onclick="zoom(1.4)">+</button></div><button id="s" onclick="mode(1)">✦ Stern</button><button id="e" onclick="mode(0)">× Leer</button><button onclick="tip()">Hinweis</button><button onclick="restart()">Neustart</button></footer></section>
+<dialog id="help"><h2>So spielst du Lyra</h2><p>Markiere jedes türkise Feld als Stern oder leer. Tippe für das ausgewählte Symbol oder halte das Feld für das andere gedrückt. Linksklick setzt das gewählte Symbol, Rechtsklick das andere. Derselbe Zug löscht die Markierung.</p><p>Eine Zahl zählt die Sterne auf ihren direkten Nachbarfeldern. Tippe eine Zahl an, um ihre Nachbarn hervorzuheben. Erneutes Tippen hebt die Auswahl auf.</p><div id="legend"></div><p>Ohne Bogen zählt nur die Anzahl. Lücken unterbrechen eine Kette. Ziehe zwei Finger auseinander, um zu zoomen, und verschiebe das Brett mit einem Finger. Die Prozenttaste zeigt wieder das ganze Brett.</p><p>Felder mit <b>?</b> sind leer. Ihre Zahlen erscheinen automatisch, sobald du das Etappenziel erreicht hast und alle Markierungen stimmen. Eine feine Innenkontur kennzeichnet die zuletzt aufgedeckten Zahlen bis zur nächsten Etappe. Die Sternzahl oben gilt für das ganze Brett.</p><p>Ein Hinweis markiert ein sicheres Feld. Ein zweiter Klick verrät das Symbol.</p><button class="primary" onclick="$('help').close()">Verstanden</button></dialog>
+<dialog id="audioBox"><h2>Soundeffekte</h2><label for="vol">Lautstärke <output id="percent"></output></label><input id="vol" type="range" min="0" max="100" oninput="volume(+this.value)" onchange="tone('star')"><div class="row"><button id="mute" onclick="toggleSound()">Stumm</button><button class="primary" onclick="$('audioBox').close()">Fertig</button></div></dialog>
+<script>
+let ctx,bus,level=40,lastLevel=40
+try{[level,lastLevel]=JSON.parse(localStorage.lyraAudio||'[40,40]')}catch{}
+function volume(n){
+ level=n;if(n)lastLevel=n
+ if(bus)bus.gain.setTargetAtTime(level/100,ctx.currentTime,.008)
+ $('vol').value=n;$('percent').textContent=n+' %'
+ $('mute').textContent=n?'Stummschalten':'Ton aktivieren'
+ document.querySelectorAll('.sound').forEach(b=>b.textContent=n?'♫ Ton':'Ton aus')
+ try{localStorage.lyraAudio=JSON.stringify([level,lastLevel])}catch{}
+}
+function openSound(){$('audioBox').showModal()}
+function toggleSound(){volume(level?0:lastLevel);if(level)tone('star')}
+const notes={star:[659.25,987.77],empty:[329.63],undo:[246.94],reveal:[523.25,659.25,783.99],win:[392,523.25,659.25,783.99,1046.5]}
+function tone(name){
+ if(!level)return
+ try{
+ if(!ctx){ctx=new AudioContext();bus=ctx.createGain();bus.gain.value=level/100;bus.connect(ctx.destination)}
+ if(ctx.state==='suspended')ctx.resume().catch(()=>{})
+ const win=name==='win',long=win||name==='reveal',dur=win?.62:long?.39:name==='star'?.22:.11
+ notes[name].forEach((hz,i)=>{
+ const t=ctx.currentTime+.006+i*(win?.115:long?.084:.044)
+ for(let partial of [1,2.01]){
+ const osc=ctx.createOscillator(),env=ctx.createGain()
+ osc.frequency.setValueAtTime(hz*partial,t)
+ if(name==='undo')osc.frequency.exponentialRampToValueAtTime(hz*partial*.72,t+dur)
+ env.gain.setValueAtTime(0,t);env.gain.linearRampToValueAtTime(partial===1?.24:.042,t+.006)
+ env.gain.exponentialRampToValueAtTime(.0001,t+dur*(partial===1?1:.5))
+ osc.connect(env);env.connect(bus);osc.start(t);osc.stop(t+dur+.01)
+ }
+ })
+ }catch{}
+}
+
+const dirs=[[1,0],[0,1],[-1,1],[-1,0],[0,-1],[1,-1]]
+function make(seed,k,d){
+ let z=123;for(let c of seed+'!'+k+d)z=Math.imul(z^c.charCodeAt(0),16777619)
+ const rand=()=>((z=Math.imul(z,1664525)+1013904223>>>0)/4294967296)
+ let R=k<6?[6,6,6,6,6,6][k]:4+d,B=[],map=new Map
+ for(let r=-R;r<=R;r++)for(let q=-R;q<=R;q++){
+ let x=q+r/2,a=Math.abs(x),b=Math.abs(r),h=Math.max(Math.abs(q),b,Math.abs(q+r))
+ if(h>R||[a<.58*b&&a!==0,h<=1,h>=2&&h<=4&&((r===0&&q>0&&h!==3)||(r===1&&q<0&&h===3)),(q===0||r===0||q+r===0)&&h>1&&h<6,r<0&&a>1+(6+r)*.65||r>2&&a<1,h===2&&q*r!==0||h===5&&q*r*(q+r)===0,false][k])continue
+ map.set([q,r]+'',B.length);B.push({q,r,x:x*50,y:r*43.301})
+ }
+ for(let c of B)c.n=dirs.map(([u,v])=>map.get([c.q+u,c.r+v]+'')??-1)
+ let A=B.map(()=>+(rand()<.32)),T=A.reduce((a,b)=>a+b),S=A.map(()=>-1)
+ let rules=[]
+ B.forEach((c,i)=>{
+ let mask=c.n.reduce((m,j,b)=>m|((A[j]||0)<<b),0),count=m=>m.toString(2).split('1').length-1,groups=m=>count(m&~((m<<1)|(m>>5)))
+ let t=count(mask),special=t>=2&&t<=4&&rand()<.22
+ c.label=String(t);c.arc=special?(groups(mask)==1?1:2):0
+ c.opts=[]
+ for(let m=0;m<64;m++)if(count(m)==t&&(!special||(groups(m)==1)==(groups(mask)==1))&&c.n.every((j,b)=>j>=0||!(m>>b&1)))c.opts.push(m)
+ })
+ let visible=null;function step(s){
+ let left=T,open=[]
+ for(let i=0;i<s.length;i++)if(s[i]<0)open.push(i);else left-=+(s[i]===1)
+ if(left<0||left>open.length)return false
+ if(open.length&&(!left||left===open.length))return [open[0],+!!left,-1]
+ for(let i=0;i<B.length;i++)if(S[i]===0&&(!visible||visible.has(i))){
+ let {n,opts}=B[i],yes=0,no=0
+ for(let b=0;b<6;b++){let v=s[n[b]];if(v===1)yes|=1<<b;if(v===0||v===2)no|=1<<b}
+ let all=63,any=0,ok=false
+ for(let m of opts)if((m&yes)===yes&&!(m&no)){all&=m;any|=m;ok=true}
+ if(!ok)return false
+ for(let b=0;b<6;b++)if(s[n[b]]===-1&&((all>>b&1)||!(any>>b&1)))return [n[b],all>>b&1,i]
+ }
+ return null
+ }
+ function next(s){
+ let p=step(s);if(p!==null||!d)return p
+ for(let i=0;i<s.length;i++)if(s[i]<0&&B[i].n.some(j=>s[j]===0))for(let v=0;v<2;v++){
+ let u=s.slice();u[i]=v||2
+ for(let j=0;j<=s.length;j++){
+ // A hypothetical empty cell has no visible number.
+ let m=step(u);if(m===false)return [i,1-v,-2,j];if(!m)break
+ u[m[0]]=m[1]||2
+ }
+ }
+ return null
+ }
+ let work=S.slice(),hard=0
+ for(;;){
+ let p=next(work)
+ if(p){if(A[p[0]]!==p[1])throw Error('logic');work[p[0]]=p[1];hard+=+(p[2]===-2);continue}
+ let candidates=B.map((c,i)=>[i,c.n.filter(j=>work[j]===-1).length+rand()*3]).filter(([i])=>!A[i]&&work[i]<0).sort((a,b)=>b[1]-a[1])
+ if(!candidates.length)break
+ let i=candidates[0][0];S[i]=work[i]=0
+ }
+ 
+
+ const order=S.flatMap((v,i)=>v===0?[i]:[]).map(i=>[i,(B[i].label==='0'?2:0)+rand()]).sort((a,b)=>a[1]-b[1]).map(a=>a[0])
+ visible=new Set()
+ let u=S.slice(),stages=[],moves=0,n=0,run=0,longest=0,deep=0
+ while(u.includes(-1)){
+ let p=next(u)
+ if(!p){
+ if(!order.length)throw Error('blocked')
+ visible.add(order.shift());continue
+ }
+ if(A[p[0]]!==p[1])throw Error('invalid')
+ if(!stages.length||stages.at(-1).ids.length!==visible.size)stages.push({ids:[...visible],at:moves})
+ if(p[2]===-2){n++;run=0;deep+=Math.min(p[3],12)}else longest=Math.max(longest,++run)
+ moves++;u[p[0]]=p[1]
+ }
+ // Combine nearby unlocks to avoid one-click checkpoints
+ let gates=[]
+ for(let a of stages){
+ if(!gates.length||a.at-gates.at(-1).at>=6)gates.push({...a})
+ else gates.at(-1).ids=a.ids
+ }
+ function show(t){visible=new Set(gates[t].ids);return visible}
+ u=S.slice();moves=n=run=longest=deep=0
+ let t=0;show(0)
+ while(u.includes(-1)){
+ if(gates[t+1]?.at===moves)show(++t)
+ let p=next(u);if(!p||A[p[0]]!==p[1])throw Error('gate')
+ if(p[2]===-2){n++;run=0;deep+=Math.min(p[3],12)}else longest=Math.max(longest,++run)
+ u[p[0]]=p[1];moves++
+ }
+ show(0)
+ return {B,A,S,T,next,show,gates,n,longest,score:n*6+deep-longest*3}
+}
+const $=id=>document.getElementById(id),names=['Halo','Nachglut','Polarnacht','Echolot','Kernschatten','Ereignishorizont']
+const extra=[["aurora1_29", 1], ["aurora1_0", 1], ["aurora1_37", 1], ["aurora1_46", 1], ["aurora1_52", 1], ["aurora1_6", 1], ["aurora1_31", 1], ["aurora1_42", 1], ["aurora1_4", 1], ["aurora1_34", 1], ["aurora4_35", 4], ["aurora4_43", 4], ["aurora4_21", 4], ["aurora4_30", 4], ["aurora4_4", 4], ["aurora4_1", 4], ["aurora4_23", 4], ["aurora4_47", 4], ["aurora4_15", 4], ["aurora4_25", 4], ["aurora5_32", 5], ["aurora5_4", 5], ["aurora5_17", 5], ["aurora5_28", 5], ["aurora5_18", 5], ["aurora5_7", 5], ["aurora5_11", 5], ["aurora5_15", 5], ["aurora5_34", 5], ["aurora5_29", 5], ["aurora2_44", 2], ["aurora2_10", 2], ["aurora2_24", 2], ["aurora2_1", 2], ["aurora2_45", 2], ["aurora2_58", 2], ["aurora2_26", 2], ["aurora2_4", 2], ["aurora2_30", 2], ["aurora2_49", 2], ["aurora6_32", 6], ["aurora6_21", 6], ["aurora6_49", 6], ["aurora6_47", 6], ["aurora6_14", 6], ["aurora6_6", 6], ["aurora6_31", 6], ["aurora6_0", 6], ["aurora6_5", 6], ["aurora6_3", 6]]
+names.push(null,...["Mondsichel", "Aufgang", "Nachtwind", "Saturnring", "Umlaufbahn", "Gezeiten", "Silbersee", "Mondstaub", "Sichellicht", "Mondfinsternis", "Morgenrot", "Lichtbogen", "Sonnenfleck", "Goldregen", "Sonnenwind", "Mittagsh\u00f6he", "Feuerball", "Korona", "Protuberanz", "Zenit", "Eisblume", "Kristall", "Raureif", "Gletscher", "Nordwind", "Eisnebel", "Frostlinie", "Polarlicht", "Eisbruch", "Wintersonne", "Staubspur", "Perseiden", "Meteor", "Sternschnuppe", "Schweif", "Lichtjahr", "Komet", "Sternenstrom", "Feuerregen", "Einschlag", "Parallaxe", "Rotverschiebung", "Doppelstern", "Pulsar", "Quasar", "Spiralarm", "Supernova", "Andromeda", "Singularit\u00e4t", "Unendlichkeit"])
+let chapter=0
+const chapters=['Sternengarten','Mondpfade','Sonnenfeuer','Eiswelten','Kometen','Galaxien']
+function group(i){return i<7?0:1+Math.floor((i-7)/10)}
+let phase=0,seen
+function build(code,d){
+ let best
+ for(let j=0;j<[1,5,12][d];j++){
+ let a=make(code+'_'+j,6,2)
+ if(!best||a.score>best.score)best=a
+ }
+ return best
+}
+function count(){return state.filter((v,i)=>v>=0&&g.S[i]<0).length}
+let g,state,k,key,tool=1,errors,tips,hint,db={}
+try{db=JSON.parse(localStorage.lyraMist3||'{}')}catch{}
+function save(){db[key]={phase,state,errors,tips,done:state.every((v,i)=>v===g.A[i])||db[key]?.done};db.last=[k,code,difficulty];try{localStorage.lyraMist3=JSON.stringify(db)}catch{}}
+let code,difficulty
+function start(i,c='',d=1){
+ const screen=$('game')
+ screen.classList.toggle('scenic',i!==6)
+ if(i===6)screen.style.removeProperty('--scene')
+ else screen.style.setProperty('--scene','url("art/'+(i<6?i+1:i)+'.webp")')
+ k=i;code=c;difficulty=d;if(i!==6)chapter=group(i);key=i!==6?'l'+i:'g'+d+c
+ g=i<6?make('night'+[55,15,66,3,35,1][i],[1,2,5,4,6,2][i],2):i===6?build(c,d):make(...extra[i-7],2)
+ if(i===6){$('diff').selectedIndex=d;$('seed').value=c}
+ phase=db[key]?.phase||0;state=db[key]?.state||g.S.slice();errors=db[key]?.errors||0;tips=db[key]?.tips||0;hint=null
+ $('title').textContent=names[i]||'Freies Spiel'
+ $('home').hidden=true;$('game').hidden=false;if(i===6)$('title').textContent=$('diff').value+' · '+c.slice(0,14)
+ $('msg').textContent='Tippen setzt das Symbol, langes Drücken das andere.'
+ mode(1);draw();fit();window.scrollTo(0,0)
+}
+function generate(){start(6,$('seed').value.trim()||Math.random().toString(36).slice(2,9).toUpperCase(),$('diff').selectedIndex)}
+function advance(){if(k===56)home();else if(k!==6)start(k===5?7:k+1);else{$('seed').value='';generate()}}
+function restart(){if(!confirm('Dieses Rätsel zurücksetzen?'))return;phase=0;state=g.S.slice();errors=tips=0;hint=null;$('msg').textContent='';draw()}
+function mode(v){tool=v;$('s').className=v?'active mint':'';$('e').className=v?'':'active mint'}
+function rules(){$('help').showModal()}
+function home(){
+ $('game').hidden=true;$('home').hidden=false
+ $('resume').hidden=!db.last
+
+ $('chapter').innerHTML=chapters.map((name,j)=>{
+ const ids=names.map((n,i)=>n&&group(i)===j?i:-1).filter(i=>i>=0)
+ return '<option value="'+j+'">'+(j+1)+' · '+name+' ('+ids.filter(i=>db['l'+i]?.done).length+'/'+ids.length+')</option>'
+ }).join('')
+ $('chapter').value=chapter
+ $('total').textContent=names.filter((n,i)=>n&&db['l'+i]?.done).length+' von 56 gelöst'
+ $('levels').innerHTML=names.map((n,i)=>{
+ if(!n||group(i)!==chapter)return ''
+ const number=i>6?i:i+1
+ const d=db['l'+i]
+ const pic='<div class="art"><img alt="" src="art/'+number+'.webp" width="360" height="202"></div>'
+ return '<button class="card" onclick="start('+i+')">'+pic+'</svg><b>'+String(number).padStart(2,'0')+(d?.done?' ✓':d?' · Etappe '+(d.phase+1):'')+'</b><span>'+n+'<em>→</em></span></button>'
+ }).join('')
+}
+function draw(){pin=-1;
+ let wrong=state.some((v,i)=>v>=0&&v!==g.A[i]),num=count(),prior=phase
+ while(!wrong&&g.gates[phase+1]?.at<=num)phase++
+ let old=g.gates[prior].ids
+ seen=g.show(phase)
+ let gate=g.gates[phase+1],solved=state.every((v,i)=>v===g.A[i])
+ $('phase').textContent='Etappe '+(phase+1)+' von '+g.gates.length+'   ·   '+num+' / '+(gate?.at??g.S.filter(v=>v<0).length)+' Markierungen'
+ if(wrong&&num>=(gate?.at??g.S.filter(v=>v<0).length))$('msg').textContent='Prüfe deine Markierungen. Mindestens eine stimmt noch nicht.'
+ if(phase!==prior)$('msg').textContent=(seen.size-old.length)+' neue Zahlen aufgedeckt'
+ save()
+ $('stats').innerHTML='<b>✦ '+(g.T-state.filter(v=>v===1).length)+'</b> übrig'
+ let svg=$('board'),X=g.B.map(c=>c.x),Y=g.B.map(c=>c.y),x=Math.min(...X)-29,y=Math.min(...Y)-31
+ base=[x,y,Math.max(...X)-x+29,Math.max(...Y)-y+32];paint()
+ if(svg.children.length!==state.length)svg.innerHTML=g.B.map(()=>'<g><path d="M-3 -24.8 Q0 -26.5 3 -24.8 L19.5 -15.25 Q22.5 -13.5 22.5 -10 V10 Q22.5 13.5 19.5 15.25 L3 24.8 Q0 26.5 -3 24.8 L-19.5 15.25 Q-22.5 13.5 -22.5 10 V-10 Q-22.5 -13.5 -19.5 -15.25Z"/><polygon class="rim" points="0,-22 19,-11 19,11 0,22 -19,11 -19,-11"/><text dy=".35em"></text></g>').join('')
+ g.B.forEach((c,i)=>{
+ let el=svg.children[i],type=g.S[i]===0?(seen.has(i)||solved?'clear':'mist'):['fog','empty','star'][state[i]+1]
+ el.setAttribute('transform','translate('+c.x+' '+c.y+')')
+ el.setAttribute('class',type+(phase>0&&!solved&&seen.has(i)&&!g.gates[phase-1].ids.includes(i)?' recent':'')+(phase!==prior&&seen.has(i)&&!old.includes(i)?' fresh':''))
+ let arc=type==='clear'?c.arc:0
+ el.querySelector('.arc')?.remove()
+ if(arc)el.lastChild.insertAdjacentHTML('beforebegin',symbol(arc))
+ el.lastChild.setAttribute('y',arc?-4:0)
+ el.lastChild.textContent={clear:c.label,mist:'?',fog:'',empty:'×',star:'✦'}[type]
+ el.dataset.i=i
+ el.onclick=e=>{if(e.pointerType!=='touch'&&Date.now()>ignore)tap(i,tool)}
+ el.oncontextmenu=e=>{e.preventDefault();if(e.pointerType!=='touch'&&Date.now()>ignore)tap(i,1-tool)}
+ el.onpointerenter=e=>{if(e.pointerType==='mouse'&&pin<0)light(i,true)}
+ el.onpointerleave=e=>{if(e.pointerType==='mouse'&&pin<0)light(i,false)}
+ })
+ $('win').hidden=!solved;$('result').textContent=tips+' Hinweise verwendet'
+ $('next').textContent=k===56?'Zur Übersicht':k===6?'Neues Rätsel':'Nächstes Level →'
+}
+function light(i,on){if(g.S[i]===0)for(let j of g.B[i].n)if(j>=0)$('board').children[j].classList.toggle('lit',on)}
+function play(i,v){
+ if(g.S[i]===0||!$('win').hidden)return
+ const prev=phase;state[i]=state[i]===v?-1:v;hint=null;$('msg').textContent='';draw()
+ tone(!$('win').hidden?'win':phase!==prev?'reveal':state[i]<0?'undo':v?'star':'empty')
+}
+function tip(){
+ if(state.some((v,i)=>v>=0&&v!==g.A[i])){$("msg").textContent="Mindestens eine Markierung ist falsch.";return}
+ if(!state.includes(-1))return
+ if(hint){$('msg').textContent=hint[1]?'Hier gehört ein Stern hin.':'Dieses Feld ist leer.';return}
+ hint=g.next(state);if(!hint){$('msg').textContent='Schalte die nächste Etappe frei.';return}
+ tips++;save();let [i,v,j]=hint,el=$('board').children[i];el.classList.add('hint');light(j,true)
+ $('msg').textContent=(j===-2?'Die Gegenannahme führt zum Widerspruch.':j===-1?'Prüfe die Restzahl.':'Prüfe die markierte Nachbarschaft.')+' Erneut klicken für die Lösung.'
+ cx=g.B[i].x;cy=g.B[i].y;paint()
+}
+document.addEventListener('contextmenu', event => { if (!$('game').hidden) event.preventDefault() })
+function symbol(a){
+ return '<polyline class="arc '+(a===1?'a':'b')+'" points="-12,10 -9,12.5 -6,14 -3,14.8 0,15 3,14.8 6,14 9,12.5 12,10" '+(a===2?'pathLength="30" stroke-dasharray="10 10 10"':'')+'/>'
+}
+$('legend').innerHTML=[1,2].map(a=>'<p><svg width="40" height="42" viewBox="-20 -20 40 42"><text text-anchor="middle" y="4" font-size="21">3</text>'+symbol(a)+'</svg> '+(a===1?'Eine Kette':'Mindestens zwei Gruppen')+'</p>').join('')
+let base,z=1,cx=0,cy=0,pin=-1,ignore=0
+const board=$('board'),ptr=new Map()
+function paint(){
+ if(!base)return
+ let [x,y,w,h]=base,W=w/z,H=h/z
+ cx=Math.max(x+W/2,Math.min(x+w-W/2,cx));cy=Math.max(y+H/2,Math.min(y+h-H/2,cy))
+ board.setAttribute('viewBox',[cx-W/2,cy-H/2,W,H].join(' '))
+ $('fit').textContent=Math.round(z*100)+' %'
+}
+function fit(){z=1;paint()}
+function zoom(f){z=Math.max(1,Math.min(4,z*f));paint()}
+function tap(i,v){
+ let last=pin;pin=-1
+ for(let el of board.children)el.classList.remove('lit','pinned')
+ if(i<0)return
+ if(g.S[i]===0){
+ if(last!==i){pin=i;light(i,true);board.children[i].classList.add('pinned')
+ let c=g.B[i];$('msg').textContent=!seen.has(i)?'Verdeckte Zahl':c.label+' Sterne · '+['beliebige Anordnung','eine Kette','getrennte Gruppen'][c.arc]}
+ else $('msg').textContent=''
+ }else play(i,v)
+}
+let press,drag,timer
+function gesture(){
+ let [a,b]=ptr.values();if(!a)return null
+ b=b||a
+ return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))}
+}
+board.onpointerdown=e=>{
+ if(e.pointerType!=='touch')return
+ e.preventDefault();ignore=Date.now()+900;board.setPointerCapture(e.pointerId)
+ ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});clearTimeout(timer);drag=gesture();press=null
+ if(ptr.size===1){
+ let i=Number(e.target.closest('g')?.dataset.i??-1)
+ press={i,x:e.clientX,y:e.clientY}
+ timer=setTimeout(()=>{if(press){press=null;tap(i,1-tool)}},460)
+ }
+}
+board.onpointermove=e=>{
+ if(!ptr.has(e.pointerId))return
+ if(press&&Math.hypot(press.x-e.clientX,press.y-e.clientY)<9)return
+ clearTimeout(timer);press=null
+ ptr.set(e.pointerId,{x:e.clientX,y:e.clientY})
+ let p=gesture(),r=board.getBoundingClientRect(),scale=Math.min(r.width/base[2],r.height/base[3]),ox=r.left+r.width/2,oy=r.top+r.height/2
+ let nz=Math.min(4,Math.max(1,z*p.d/drag.d))
+ cx+=((drag.x-ox)/z-(p.x-ox)/nz)/scale;cy+=((drag.y-oy)/z-(p.y-oy)/nz)/scale
+ z=nz;drag=p;paint()
+}
+board.onpointerup=board.onpointercancel=board.onlostpointercapture=e=>{
+ if(!ptr.delete(e.pointerId))return
+ clearTimeout(timer);ignore=Date.now()+550
+ if(press&&e.type==='pointerup')tap(press.i,tool)
+ press=null;drag=gesture()
+}
+if(db.last)chapter=group(db.last[0]);volume(level);home()
+async function toggleFull(){
+ try{
+ if(document.fullscreenElement)await document.exitFullscreen()
+ else await document.documentElement.requestFullscreen({navigationUI:'hide'})
+ }catch{alert('Vollbild ist hier nicht verfügbar. Öffne Lyra direkt in Chrome.')}
+}
+document.addEventListener('fullscreenchange',()=>{
+ const full=!!document.fullscreenElement
+ document.querySelector('#home .full').textContent=full?'⛶ Vollbild beenden':'⛶ Vollbild'
+ document.querySelector('#game .full').setAttribute('aria-pressed',String(full))
+})
+const installButton=$('installApp'), offlineStatus=$('lyra-offline-ready')
+let installEvent
+installButton.hidden=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||!!navigator.standalone
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;installButton.textContent='Lyra installieren'})
+installButton.onclick=async()=>{
+ if(!installEvent){$('installHelp').showModal();return}
+ const event=installEvent;installEvent=null
+ await event.prompt()
+ installButton.textContent='Installationshilfe'
+}
+window.addEventListener('appinstalled',()=>installButton.hidden=true)
+async function offline(){
+ try{
+ if(!('serviceWorker' in navigator))throw Error()
+ await navigator.serviceWorker.register('./sw.js')
+ await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(reject,20000))])
+ offlineStatus.textContent='✓ Offline bereit'
+ }catch{offlineStatus.textContent='Offline-Speicher nicht bestätigt. Bitte online neu laden.'}
+}
+offline()
+</script></html>
